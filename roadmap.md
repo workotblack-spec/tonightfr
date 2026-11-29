@@ -1,5 +1,10 @@
 # Tonight FR — feuille de route active
 
+## Langue conservée sur les pages publiques et Pro — 29 novembre 2026
+- [x] Mémoriser la sélection dans le navigateur, avec français par défaut et tolérance au stockage bloqué ; conserver les contenus encore français sans traduction supplémentaire.
+- [x] Règle : la langue choisie reste mémorisée entre les pages, même si certains textes restent français. Accueil, Carte et menu suivent le contexte ; Agenda et Pro ne le réinitialisent pas. Le sélecteur indépendant des fiches soirée a aussi été rattaché au contexte. Explorer, Profil, connexion et Favoris gardent leurs textes français sans modifier la préférence ; aucun changement de traduction demandé. Aucun traitement serveur ne gère cette préférence navigateur.
+- [x] Aperçu téléphone 402 px et ordinateur 1280 px : anglais/allemand conservés sur accueil → Carte → Agenda → Espace Pro → accueil et après rechargements, zéro erreur navigateur. Espace Pro testé uniquement déconnecté : session personnelle indisponible ; aucun compte de test créé sans autorisation d’écriture. Revue du diff depuis `c3e93d20e407b2e70c5e3844078d2c5c88e5ee6f` ; Vitest 57/57, lint ciblé zéro erreur et un avertissement Fast Refresh préexistant, compilation automatique OK ; aucune donnée, secret ni publication modifié. Lint global et Pro connecté non exécutés.
+
 ## Correction ciblée du menu multilingue — 29 novembre 2026
 - [x] Reproduire le défaut dans l’aperçu : titre anglais, menu français.
 - [x] Partager la langue entre accueil, Carte et menu permanent sans écriture en base.

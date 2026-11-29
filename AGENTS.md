@@ -8,4 +8,4 @@
 - Public event SEO reads use an anonymous server function with an explicit public-column projection; both sitemap paths share a server-only handler to avoid privileged reads and divergent XML.
 - Legacy app-shell retirement updates existing same-path registrations only; the replacement worker deletes its exact legacy cache and unregisters itself without reloading clients.
 - Event social previews are static share-sized JPEGs with an explicit ID allowlist; never advertise ungenerated assets or use privileged reads to create previews.
-- Home, Map and persistent navigation share a root-scoped LanguageProvider so language changes survive client-side navigation without remounting the animated dock.
+- All routes share a root-scoped LanguageProvider; restore validated browser preferences after hydration and persist explicit selections so navigation and reloads retain the language without remounting the animated dock. The provider alone manages document language so unmounting a switcher never resets it.

@@ -1,14 +1,14 @@
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { ArrowLeft, Calendar, Heart, MapPin, Share2, Ticket } from "lucide-react";
-import { useState } from "react";
 import { getPublicEvent } from "@/lib/public-events.functions";
 import { eventPreviewUrl } from "@/lib/event-preview";
 import { CATEGORIES } from "@/data/events";
 import { imageFor } from "@/data/eventImages";
 import { proxied } from "@/lib/image";
 import { resolveEventImage } from "@/data/venuePhotos";
-import { T, type Lang } from "@/data/i18n";
+import { T } from "@/data/i18n";
+import { useLanguage } from "@/hooks/useLanguage";
 import { useFavorites } from "@/hooks/useFavorites";
 import { LanguageSwitcher } from "@/components/tonight/LanguageSwitcher";
 import { VipTableRequest } from "@/components/tonight/VipTableRequest";
@@ -101,7 +101,7 @@ export const Route = createFileRoute("/event/$id")({
 
 function EventDetail() {
   const { id } = Route.useParams();
-  const [lang, setLang] = useState<Lang>("fr");
+  const { lang, setLang } = useLanguage();
   const { has, toggle } = useFavorites();
 
   const { data: ev } = useSuspenseQuery(eventQueryOptions(id));
