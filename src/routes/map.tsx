@@ -5,7 +5,8 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Locate, LocateFixed } from "lucide-react";
 import { fetchEvents, type WhenFilter } from "@/lib/events";
 import { CATEGORIES, type CategoryKey } from "@/data/events";
-import { T, type Lang } from "@/data/i18n";
+import { T } from "@/data/i18n";
+import { useLanguage } from "@/hooks/useLanguage";
 import { CategoryChips } from "@/components/tonight/CategoryChips";
 import { DateChips } from "@/components/tonight/DateChips";
 import { LanguageSwitcher } from "@/components/tonight/LanguageSwitcher";
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/map")({
 });
 
 function MapPage() {
-  const [lang, setLang] = useState<Lang>("fr");
+  const { lang, setLang } = useLanguage();
   const [when, setWhen] = useState<WhenFilter>("all");
   const [active, setActive] = useState<CategoryKey | "all">("all");
   const [mounted, setMounted] = useState(false);

@@ -1,5 +1,10 @@
 # Tonight FR — feuille de route active
 
+## Correction ciblée du menu multilingue — 29 novembre 2026
+- [x] Reproduire le défaut dans l’aperçu : titre anglais, menu français.
+- [x] Partager la langue entre accueil, Carte et menu permanent sans écriture en base.
+- [x] Vérifier français/anglais/allemand et navigation sur téléphone (402 px) et ordinateur (1280 px) : langue conservée, même menu permanent, aucune erreur navigateur ; Vitest 49/49, compilation automatique OK. Lint du nouveau fichier : zéro erreur, un avertissement Fast Refresh ; lint global non relancé. Aucune publication.
+
 ## Second rapprochement du brouillon — 16 novembre 2026
 - [x] Restaurer 46 chemins propres au brouillon à l'identique via l'outil officiel ; rapprocher `AGENTS.md`, `package.json`, `roadmap.md` et `src/routes/event.$id.tsx` avec `3ce3827de2ac`.
 - [x] Conserver les images de partage et leur liste explicite d'événements, tout en réintégrant le bouton Pass et son erreur non sensible ; aucun choix du brouillon abandonné.

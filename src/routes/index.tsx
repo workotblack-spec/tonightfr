@@ -7,7 +7,8 @@ import { Map, CalendarX, Locate, LocateFixed, MapPin, User as UserIcon, SearchX,
 import heroImg from "@/assets/hero-night.jpg";
 import logo from "@/assets/logo-tonight.png";
 import { type CategoryKey } from "@/data/events";
-import { T, type Lang } from "@/data/i18n";
+import { T } from "@/data/i18n";
+import { useLanguage } from "@/hooks/useLanguage";
 import { LanguageSwitcher } from "@/components/tonight/LanguageSwitcher";
 import { DateChips } from "@/components/tonight/DateChips";
 import { SearchBar } from "@/components/tonight/SearchBar";
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const [lang, setLang] = useState<Lang>("fr");
+  const { lang, setLang } = useLanguage();
   const [active] = useState<CategoryKey | "all">("all");
   const [when, setWhen] = useState<WhenFilter>("all");
   const [search, setSearch] = useState("");

@@ -14,6 +14,7 @@ import { PWARegister } from "@/components/PWARegister";
 import { Button } from "@/components/ui/button";
 import { BottomNav } from "@/components/tonight/BottomNav";
 import { useFavorites } from "@/hooks/useFavorites";
+import { LanguageProvider, useLanguage } from "@/hooks/useLanguage";
 import { useRouterState } from "@tanstack/react-router";
 
 const NAV_PATHS = ["/", "/explore", "/map", "/favorites", "/profile", "/soirees", "/agenda", "/pass"];
@@ -22,8 +23,9 @@ const NAV_PATHS = ["/", "/explore", "/map", "/favorites", "/profile", "/soirees"
 function PersistentNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { count } = useFavorites();
+  const { lang } = useLanguage();
   if (!NAV_PATHS.includes(pathname)) return null;
-  return <BottomNav lang="fr" favCount={count} />;
+  return <BottomNav lang={lang} favCount={count} />;
 }
 
 function NotFoundComponent() {
@@ -136,8 +138,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthSync />
       <PWARegister />
-      <Outlet />
-      <PersistentNav />
+      <LanguageProvider>
+        <Outlet />
+        <PersistentNav />
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }
