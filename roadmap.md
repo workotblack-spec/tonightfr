@@ -86,3 +86,6 @@ Aucune action sensible (migration, données, permissions, secret, connexion, pai
 - [ ] Rotation CRON_SECRET (accord séparé)
 - [ ] Restreindre la mise à jour de table_requests à `status` (migration, après snapshot + export)
 - [ ] Revérifier les GRANT
+
+## Soirées Pro sur la carte — 29 novembre 2026
+- [x] Adresse et position GPS ajoutées automatiquement pour les clubs répertoriés ; clubs inconnus : agenda seulement, aucune position devinée.

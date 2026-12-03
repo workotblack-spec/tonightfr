@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { CATEGORIES, type CategoryKey } from "@/data/events";
 import { isValidFutureStart } from "@/lib/agenda";
+import { findVenueLocation } from "@/lib/venue-location";
 
 type Props = { userId: string; venue: { name: string; city: string } | null };
 
@@ -32,22 +33,25 @@ export function PublishEventForm({ userId, venue }: Props) {
     if (f.title.trim().length < 2) return setMsg("Indiquez un titre.");
     if (!isValidFutureStart(f.starts_at)) return setMsg("Choisissez une date et une heure à venir.");
     setBusy(true);
+    const place = findVenueLocation(venue.name);
     const { error } = await supabase.from("events").insert({
       title: f.title.trim().slice(0, 140), venue: venue.name, area: venue.city || "Fribourg",
       category: f.category, image_key: f.category, starts_at: new Date(f.starts_at).toISOString(),
       price_text: f.price_text.trim() || null, lineup: f.lineup.trim() || null,
       description: f.description.trim() || null, owner_id: userId,
+      address: place?.address ?? null, lat: place?.lat ?? null, lng: place?.lng ?? null,
     });
     setBusy(false);
     if (error) {
       setMsg(error.code === "42501" ? "Votre compte n'est pas encore validé comme établissement. Contactez l'équipe Tonight." : "Erreur : " + error.message);
       return;
     }
-    setMsg("Soirée publiée ✓ Elle apparaît dans l'agenda.");
+    setMsg(place ? "Soirée publiée ✓ Elle apparaît dans l'agenda et sur la carte." : "Soirée publiée ✓ Elle apparaît dans l'agenda. Adresse inconnue : contactez Tonight pour l'afficher sur la carte.");
     setF({ ...f, title: "", starts_at: "", lineup: "", description: "", price_text: "" });
     qc.invalidateQueries({ queryKey: ["venue-requests"] });
     qc.invalidateQueries({ queryKey: ["agenda-public"] });
     qc.invalidateQueries({ queryKey: ["soirees-public"] });
+    qc.invalidateQueries({ queryKey: ["events"] });
   };
 
   return (
@@ -64,6 +68,7 @@ export function PublishEventForm({ userId, venue }: Props) {
         <label className="block">Prix (ex. « 15 CHF », « Gratuit avant minuit »)<input className={field} value={f.price_text} onChange={(e) => setF({ ...f, price_text: e.target.value })} /></label>
         <label className="block">DJ / Line-up<input className={field} value={f.lineup} onChange={(e) => setF({ ...f, lineup: e.target.value })} /></label>
         <label className="block">Description<textarea rows={3} className={field} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></label>
+        <p className="text-xs text-muted-foreground">{findVenueLocation(venue.name) ? `Position sur la carte : ${findVenueLocation(venue.name)?.address}` : "Adresse non répertoriée : la soirée sera dans l'agenda, pas encore sur la carte."}</p>
         <p className="text-xs text-muted-foreground">Le dress code et l'âge minimum de votre fiche s'affichent automatiquement.</p>
         {msg && <p className="text-xs text-primary">{msg}</p>}
         <div className="grid grid-cols-2 gap-2">
