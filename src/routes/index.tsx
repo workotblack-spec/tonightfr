@@ -1,9 +1,19 @@
+import { HoloCard } from "@/components/tonight/HoloCard";
 import { pageHead } from "@/lib/page-head";
 import { motion } from "motion/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Map, CalendarX, Locate, LocateFixed, MapPin, User as UserIcon, SearchX, ArrowRight } from "lucide-react";
+import {
+  Map,
+  CalendarX,
+  Locate,
+  LocateFixed,
+  MapPin,
+  User as UserIcon,
+  SearchX,
+  ArrowRight,
+} from "lucide-react";
 import heroImg from "@/assets/hero-night.jpg";
 import logo from "@/assets/logo-tonight.png";
 import { type CategoryKey } from "@/data/events";
@@ -24,11 +34,19 @@ import { matchesMood, withinRadius, type Moment, type Company, type Radius } fro
 
 export const Route = createFileRoute("/")({
   head: () => {
-    const head = pageHead("/", "Événements Fribourg ce soir — Concerts, clubs & bars | Tonight", "Concerts, clubs, bars et sorties à Fribourg, Bulle et Lausanne : découvrez les événements selon la date et l’ambiance.");
-    return { ...head, meta: [...head.meta,
-      { property: "og:image", content: "https://tonightfr.lovable.app/og-tonight.jpg" },
-      { name: "twitter:image", content: "https://tonightfr.lovable.app/og-tonight.jpg" },
-    ] };
+    const head = pageHead(
+      "/",
+      "Événements Fribourg ce soir — Concerts, clubs & bars | Tonight",
+      "Concerts, clubs, bars et sorties à Fribourg, Bulle et Lausanne : découvrez les événements selon la date et l’ambiance.",
+    );
+    return {
+      ...head,
+      meta: [
+        ...head.meta,
+        { property: "og:image", content: "https://tonightfr.lovable.app/og-tonight.jpg" },
+        { name: "twitter:image", content: "https://tonightfr.lovable.app/og-tonight.jpg" },
+      ],
+    };
   },
   component: Home,
 });
@@ -113,7 +131,12 @@ function Home() {
 
       {/* Hero compact */}
       <section className="mx-auto max-w-3xl px-5 pt-4">
-        <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="relative overflow-hidden rounded-2xl border border-border shadow-[0_20px_60px_-25px_var(--neon)]">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="relative overflow-hidden rounded-2xl border border-border shadow-[0_20px_60px_-25px_var(--neon)]"
+        >
           <img
             src={heroImg}
             alt="Fribourg la nuit"
@@ -129,15 +152,28 @@ function Home() {
               <span className="neon-dot h-1.5 w-1.5 rounded-full" />
               <span className="capitalize">{today}</span>
               <span>·</span>
-              <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" /> Fribourg</span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-3 w-3" /> Fribourg
+              </span>
             </div>
-            <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="neon-text mt-3 font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="neon-text mt-3 font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl"
+            >
               {t.heroTitle}
             </motion.h1>
-            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-foreground/75 animate-fade-up" style={{ animationDelay: "80ms" }}>
+            <p
+              className="mt-3 max-w-md text-[15px] leading-relaxed text-foreground/75 animate-fade-up"
+              style={{ animationDelay: "80ms" }}
+            >
               {t.heroSub}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2 animate-fade-up" style={{ animationDelay: "140ms" }}>
+            <div
+              className="mt-5 flex flex-wrap items-center gap-2 animate-fade-up"
+              style={{ animationDelay: "140ms" }}
+            >
               <button
                 onClick={geo.coords ? geo.clear : geo.request}
                 disabled={geo.loading}
@@ -169,7 +205,9 @@ function Home() {
                 key={c}
                 onClick={() => setCity(c)}
                 className={`press whitespace-nowrap text-[13px] font-medium transition-colors ${
-                  city === c ? "text-foreground underline decoration-primary decoration-2 underline-offset-[6px]" : "text-muted-foreground hover:text-foreground"
+                  city === c
+                    ? "text-foreground underline decoration-primary decoration-2 underline-offset-[6px]"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {c === "all" ? t.all : c}
@@ -180,17 +218,34 @@ function Home() {
             <p className="text-[13px] text-muted-foreground">
               {(() => {
                 const c = nearestCanton({ lat: geo.coords.lat, lng: geo.coords.lng });
-                return c ? <>📍 Tu es dans le canton de <span className="font-semibold text-foreground">{c.name}</span></> : <>📍 Hors de Suisse — on t'affiche toute la Suisse</>;
+                return c ? (
+                  <>
+                    📍 Tu es dans le canton de{" "}
+                    <span className="font-semibold text-foreground">{c.name}</span>
+                  </>
+                ) : (
+                  <>📍 Hors de Suisse — on t'affiche toute la Suisse</>
+                );
               })()}
             </p>
           )}
-          <MoodRadar moment={moment} setMoment={setMoment} company={company} setCompany={setCompany} radius={radius} setRadius={setRadius} hasGps={!!geo.coords} />
+          <MoodRadar
+            moment={moment}
+            setMoment={setMoment}
+            company={company}
+            setCompany={setCompany}
+            radius={radius}
+            setRadius={setRadius}
+            hasGps={!!geo.coords}
+          />
         </div>
       </section>
 
       <main id="events" className="mx-auto max-w-3xl px-5 pt-6">
         <div className="mb-4 flex items-end justify-between">
-          <h2 className="font-display text-xl font-semibold tracking-tight">{t[whenLabelKey(when)]}</h2>
+          <h2 className="font-display text-xl font-semibold tracking-tight">
+            {t[whenLabelKey(when)]}
+          </h2>
           <span className="text-[13px] tabular-nums text-muted-foreground">
             {events.length} {t.events}
             {geo.coords && <> · {t.nearMe}</>}
@@ -210,7 +265,10 @@ function Home() {
               title={t.emptyResultsTitle}
               body={t.emptyResultsBody}
               action={
-                <button onClick={() => setSearch("")} className="press rounded-xl border border-border px-4 py-2 text-sm">
+                <button
+                  onClick={() => setSearch("")}
+                  className="press rounded-xl border border-border px-4 py-2 text-sm"
+                >
                   {t.cancel}
                 </button>
               }
@@ -221,7 +279,10 @@ function Home() {
               title={t.emptyEventsTitle}
               body={t.emptyEventsBody}
               action={
-                <button onClick={() => setWhen("weekend")} className="press rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
+                <button
+                  onClick={() => setWhen("weekend")}
+                  className="press rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+                >
                   {t.fWeekend}
                 </button>
               }
@@ -230,8 +291,26 @@ function Home() {
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
             {events.map((e, i) => (
-              <motion.div key={e.id} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.06, ease: [0.16, 1, 0.3, 1] }} whileTap={{ scale: 0.98 }}>
-                <EventCard event={e} lang={lang} index={i} isFav={has(e.id)} onToggleFav={toggle} />
+              <motion.div
+                key={e.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  duration: 0.5,
+                  delay: Math.min(i, 6) * 0.06,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              >
+                <HoloCard>
+                  <EventCard
+                    event={e}
+                    lang={lang}
+                    index={i}
+                    isFav={has(e.id)}
+                    onToggleFav={toggle}
+                  />
+                </HoloCard>
               </motion.div>
             ))}
           </div>
@@ -244,28 +323,43 @@ function Home() {
         >
           <div>
             <p className="label-xs text-primary">Pro</p>
-            <p className="mt-2 text-[15px] font-semibold">Vous êtes un lieu ou un organisateur&nbsp;?</p>
-            <p className="mt-0.5 text-[13px] text-muted-foreground">Mettez votre soirée en avant — dès 0&nbsp;CHF</p>
+            <p className="mt-2 text-[15px] font-semibold">
+              Vous êtes un lieu ou un organisateur&nbsp;?
+            </p>
+            <p className="mt-0.5 text-[13px] text-muted-foreground">
+              Mettez votre soirée en avant — dès 0&nbsp;CHF
+            </p>
           </div>
           <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
         </Link>
 
         <footer className="mt-12 flex flex-col items-center gap-3 text-xs text-muted-foreground">
           <div className="flex items-center gap-4">
-            <Link to="/about" className="hover:text-foreground">À propos</Link>
+            <Link to="/about" className="hover:text-foreground">
+              À propos
+            </Link>
             <span>·</span>
-            <Link to="/contact" className="hover:text-foreground">Contact</Link>
+            <Link to="/contact" className="hover:text-foreground">
+              Contact
+            </Link>
             <span>·</span>
-            <Link to="/legal" className="hover:text-foreground">Mentions légales</Link>
+            <Link to="/legal" className="hover:text-foreground">
+              Mentions légales
+            </Link>
           </div>
           <p>{t.footer}</p>
         </footer>
       </main>
-
     </div>
   );
 }
 
 function whenLabelKey(w: WhenFilter): string {
-  return w === "tonight" ? "fTonight" : w === "tomorrow" ? "fTomorrow" : w === "weekend" ? "fWeekend" : "fAll";
+  return w === "tonight"
+    ? "fTonight"
+    : w === "tomorrow"
+      ? "fTomorrow"
+      : w === "weekend"
+        ? "fWeekend"
+        : "fAll";
 }
